@@ -18,33 +18,56 @@ A minimal floating dock Plasma 6 applet — pinned launchers + running windows, 
 
 - KDE Plasma 6.0+
 - Qt 6 / QML
+- `kpackagetool6` — ships with `plasma-framework` (usually pre-installed)
 
 ## Installation
 
-### From source
+### Option A — clone & install (recommended)
 
 ```bash
+git clone git@github.com:Nonobeam/kde-panel-dock.git
+cd kde-panel-dock
 kpackagetool6 --install . --type Plasma/Applet
 ```
 
-To update after changes:
+Then restart Plasma to pick up the new widget:
 
 ```bash
-kpackagetool6 --upgrade . --type Plasma/Applet
+plasmashell --replace &
 ```
 
-### Manual
+### Option B — manual copy
 
-Copy the directory to `~/.local/share/plasma/plasmoids/per.nonobeam.paneldock/`.
+```bash
+git clone git@github.com:Nonobeam/kde-panel-dock.git
+mkdir -p ~/.local/share/plasma/plasmoids/
+cp -r kde-panel-dock ~/.local/share/plasma/plasmoids/per.nonobeam.paneldock
+plasmashell --replace &
+```
 
-## Usage
+### Uninstall
 
-1. Right-click your panel → **Add Widgets** → search for **Nonobeam Panel Dock**.
-2. Add it to a panel (bottom edge recommended).
-3. The panel will automatically switch to floating / dodge-windows / center-aligned / fit-content.
-4. Use the **+** button on the dock to add launchers via file picker.
-5. Use the gear icon to open the configuration dialog.
-6. Drag an icon horizontally to reorder; drag it upward to remove it from the dock.
+```bash
+kpackagetool6 --remove per.nonobeam.paneldock --type Plasma/Applet
+```
+
+### Update after pulling new changes
+
+```bash
+cd kde-panel-dock
+git pull
+kpackagetool6 --upgrade . --type Plasma/Applet
+plasmashell --replace &
+```
+
+## Adding the dock to your desktop
+
+1. Right-click an empty area of the desktop or panel → **Add Widgets**.
+2. Search for **Nonobeam Panel Dock** and drag it onto an existing panel, or add a new empty panel first (**Add Panel → Empty Panel**).
+3. Bottom-edge placement is recommended — the applet auto-configures the panel to floating / dodge-windows / center-aligned / fit-content on first load.
+4. Use the small **+** button on the dock to pin apps via the file picker.
+5. Use the gear icon (⚙) to open the configuration dialog.
+6. Drag an icon **horizontally** to reorder; drag it **upward** to unpin it.
 
 ## Configuration
 
