@@ -1,0 +1,17 @@
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/
+
+# KDE / Plasma build artifacts
+*.qmlc
+*.jsc
+
+# OS
+.DS_Store
+Thumbs.db
