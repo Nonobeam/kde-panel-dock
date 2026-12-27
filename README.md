@@ -8,7 +8,8 @@ A minimal floating dock Plasma 6 applet — pinned launchers + running windows, 
 
 - Floating panel with dodge-windows behaviour
 - Pinned app launchers and running window tasks in one unified list
-- Hover magnification with smooth neighbour scaling (macOS-style)
+- Smooth magnification and lift for the hovered icon
+- Grouped window cycling, paged previews and a right-click task menu
 - Drag to reorder icons, drag upward to unpin
 - Running dot indicator for open windows
 - Fully transparent background (no Plasma panel chrome)
@@ -69,6 +70,16 @@ plasmashell --replace &
 5. Use the gear icon (⚙) to open the configuration dialog.
 6. Drag an icon **horizontally** to reorder; drag it **upward** to unpin it.
 
+## Working with windows
+
+- **Click** a pinned app to launch it. For one running window, click to focus or restore it, or to minimize it when active. Click a group repeatedly to cycle through its windows.
+- **Hover** over a running app to see previews without taking focus. Click a card to activate the window or its close button to close it. Use the arrows for groups that span multiple pages.
+- **Right-click** to pin or unpin an app, open a new window, or use the available window actions.
+
+The dock follows the current virtual desktop and activity. Switching either cancels pending gestures and closes previews. Windows assigned to all desktops are included. Closing one closes it everywhere. If a group changes during a close request, the dock may stop early to avoid closing a replacement window.
+
+Live thumbnails require KDE screencasting and PipeWire support. When capture is unavailable, the dock shows the application icon and window title instead.
+
 ## Configuration
 
 | Setting | Default | Description |
@@ -94,7 +105,9 @@ plasmashell --replace &
 │   │   └── per.nonobeam.paneldock.svg
 │   └── ui/
 │       ├── main.qml         # Dock root, task model, panel wiring
-│       ├── TaskIcon.qml     # Per-icon delegate (magnification, drag, click)
+│       ├── TaskIcon.qml     # Task input, actions and preview popup
+│       ├── DockWindowPreview.qml  # Window card and fallback icon
+│       ├── NonobeamStream.qml     # Optional PipeWire thumbnail
 │       └── config/
 │           └── configGeneral.qml
 └── metadata.json
